@@ -5,6 +5,8 @@ An educational WAX / Antelope C++17 smart contract implementing a constant-produ
 - **Status**: Educational example — **not deployed on WAX mainnet and not audited**.
 - **Existing WAX primitives first**: For real swaps and liquidity provision on WAX, use established venues such as **Alcor** (`swap.alcor`) or **TacoSwap** (`swap.taco`) rather than deploying an unaudited custom AMM.
 
+A first deposit of `1000` and `1000` is refused. `1001` and `1001` mints `1` share and locks `1000`. On a `10000`/`10000` pool with no fee, an input of `10000` returns `5000` and an input of `20000` returns `6666`. [THOUSAND-LOCKS-NOTHING.md](THOUSAND-LOCKS-NOTHING.md).
+
 ## What This Teaches
 
 1. **Constant-Product Invariant (`x * y = k`)**: Every swap must satisfy `next_reserve_a * next_reserve_b >= reserve_a * reserve_b`. Because fees stay in the pool and output rounds down (`floor`), `k` monotonically increases with each trade.
